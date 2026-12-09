@@ -1,0 +1,1234 @@
+
+/* ============================================
+   HAYRİ BERBER — Sade & Şık Tema
+   ============================================ */
+
+/* FONTLAR */
+@font-face {
+    font-family: "Open Sans";
+    src: url("fonts/OpenSans-VariableFont_wdth,wght.ttf") format("truetype-variations");
+    font-weight: 300 800;
+    font-stretch: 75% 100%;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url("fonts/OpenSans-Italic-VariableFont_wdth,wght.ttf") format("truetype-variations");
+    font-weight: 300 800;
+    font-stretch: 75% 100%;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* DEĞİŞKENLER */
+:root {
+    --bg: #0d0d0f;
+    --bg-soft: #141416;
+    --bg-card: #17171a;
+    --border: #26262b;
+    --text: #f2f0ec;
+    --text-muted: #9b968e;
+    --gold: #d4af6f;
+    --gold-soft: #e5c78a;
+    --serif: "Cormorant Garamond", "Georgia", serif;
+    --sans: "Open Sans", Arial, sans-serif;
+    --radius: 14px;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* TEMEL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--gold);
+    color: #111;
+}
+
+h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+/* YARDIMCI */
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title p {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.section-title h2 {
+    font-size: 42px;
+    margin-top: 12px;
+}
+
+.subtitle {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* NAVBAR */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13, 13, 15, .82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 6%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 76px;
+}
+
+.logo {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 34px;
+}
+
+.nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .5px;
+    transition: color .3s var(--ease);
+    padding: 6px 0;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--gold);
+    transition: width .3s var(--ease);
+}
+
+.nav-links a:hover {
+    color: var(--text);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-button,
+.main-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--gold);
+    padding: 11px 26px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: .5px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    transition: all .3s var(--ease);
+}
+
+.nav-button:hover,
+.main-button:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+.auth-trigger {
+    background: transparent;
+    color: var(--gold);
+    padding: 8px 16px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.auth-trigger:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 18px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 10%;
+    background:
+        linear-gradient(100deg, rgba(13,13,15,.96) 25%, rgba(13,13,15,.55) 70%, rgba(13,13,15,.35)),
+        url("images/barber.jpg") center/cover;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero-content .subtitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-content .subtitle::before {
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero h1 {
+    font-size: 72px;
+    line-height: 1.1;
+    margin: 22px 0 24px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-description {
+    color: var(--text-muted);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 38px;
+}
+
+.main-button {
+    padding: 15px 36px;
+    background: var(--gold);
+    color: #111;
+}
+
+.main-button:hover {
+    background: var(--gold-soft);
+    color: #111;
+    transform: translateY(-2px);
+}
+
+/* Hero ikincil buton (telefon) */
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 14px;
+    padding: 15px 30px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: .5px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: all .3s var(--ease);
+}
+
+.secondary-button:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* Hero rozetleri */
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 44px;
+}
+
+.hero-badges span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    letter-spacing: .5px;
+    color: var(--text-muted);
+    background: rgba(23, 23, 26, .7);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+}
+
+.hero-badges i {
+    color: var(--gold);
+}
+
+@media (max-width: 900px) {
+    .secondary-button {
+        margin-left: 0;
+        margin-top: 12px;
+    }
+}
+
+/* HİZMETLER */
+.services {
+    padding: 110px 8%;
+    background: var(--bg-soft);
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.service-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212, 175, 111, .45);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .45);
+}
+
+.service-img {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+}
+
+.service-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s var(--ease), filter .6s var(--ease);
+}
+
+.service-img i {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13, 13, 15, .78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 175, 111, .4);
+    color: var(--gold);
+    border-radius: 50%;
+    font-size: 17px;
+}
+
+.service-card:hover .service-img img {
+    transform: scale(1.07);
+}
+
+.service-card h3 {
+    font-size: 24px;
+    margin: 24px 22px 10px;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    padding: 0 22px;
+    line-height: 1.7;
+}
+
+.service-card span {
+    display: block;
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    margin: 18px 22px 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+/* HAKKIMIZDA */
+.about {
+    padding: 130px 10%;
+    background: var(--bg);
+    position: relative;
+}
+
+.about div {
+    max-width: 680px;
+    margin: auto;
+    text-align: center;
+}
+
+.about .subtitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.about .subtitle::before,
+.about .subtitle::after {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.about h2 {
+    font-size: 48px;
+    margin: 20px 0 26px;
+}
+
+.about p:last-of-type {
+    color: var(--text-muted);
+    font-size: 16.5px;
+    line-height: 1.9;
+}
+
+.about-stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 45px;
+}
+
+.about-stats strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.about-stats span {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+    .about-stats {
+        gap: 34px;
+    }
+
+    .about-stats strong {
+        font-size: 28px;
+    }
+}
+
+/* RANDEVU */
+.appointment {
+    padding: 110px 8%;
+    background: var(--bg-soft);
+}
+
+.appointment form {
+    max-width: 640px;
+    margin: auto;
+    display: grid;
+    gap: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 44px;
+}
+
+.appointment input,
+.appointment select {
+    width: 100%;
+    padding: 15px 18px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: var(--sans);
+    transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+
+.appointment input:focus,
+.appointment select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 111, .15);
+}
+
+.appointment select:invalid {
+    color: var(--text-muted);
+}
+
+.appointment input::placeholder {
+    color: var(--text-muted);
+}
+
+.appointment button {
+    padding: 16px;
+    border: none;
+    background: var(--gold);
+    color: #111;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: var(--sans);
+    letter-spacing: .5px;
+    cursor: pointer;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background .3s var(--ease), transform .3s var(--ease);
+}
+
+.appointment button:hover {
+    background: var(--gold-soft);
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 70px 10% 40px;
+    text-align: center;
+}
+
+footer h2 {
+    color: var(--gold);
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+footer p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+/* Footer iletişim satırları */
+.footer-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 40px;
+    margin: 30px 0 10px;
+}
+
+.footer-info div {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14.5px;
+    color: var(--text-muted);
+}
+
+.footer-info i {
+    color: var(--gold);
+    width: 18px;
+    text-align: center;
+}
+
+.footer-info a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .3s var(--ease);
+}
+
+.footer-info a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    margin-top: 34px !important;
+    font-size: 13px !important;
+    color: #6d6963 !important;
+}
+
+/* MOBİL */
+@media (max-width: 900px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        background: rgba(13, 13, 15, .97);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        padding: 18px 0 22px;
+        display: none;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 0;
+        font-size: 15px;
+    }
+
+    .hero {
+        min-height: 78vh;
+        padding: 80px 8%;
+        background:
+            linear-gradient(180deg, rgba(13,13,15,.92), rgba(13,13,15,.75)),
+            url("images/barber.jpg") center/cover;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .about h2 {
+        font-size: 34px;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+    }
+
+    .appointment form {
+        padding: 30px 24px;
+    }
+}
+
+/* SUCCESS MODAL */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.80);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 420px;
+
+    background: #1d1d1d;
+    border: 1px solid #c9a45c;
+    border-radius: 15px;
+
+    padding: 40px 30px;
+    text-align: center;
+
+    box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+
+    animation: modalOpen 0.35s ease;
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 25px;
+
+    border: 2px solid #c9a45c;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #c9a45c;
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.modal-box h2 {
+    color: #c9a45c;
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.modal-box p {
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.modal-box button {
+    width: 100%;
+    padding: 15px;
+
+    background: #c9a45c;
+    color: #111;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modal-box button:hover {
+    background: #e2bd76;
+    transform: translateY(-2px);
+}
+
+.booking-auth-notice {
+    margin: -34px auto 28px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.booking-auth-notice button {
+    margin-left: 6px;
+    padding: 0;
+    background: none;
+    color: var(--gold);
+    border: 0;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.auth-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .8);
+}
+
+.auth-modal-overlay.active {
+    display: flex;
+}
+
+.auth-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 34px;
+    color: var(--text);
+    background: var(--bg-card);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .6);
+}
+
+.auth-modal h2 {
+    margin: 0 32px 24px 0;
+    color: var(--gold);
+    font-size: 28px;
+}
+
+.auth-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    padding: 0 5px;
+    color: var(--text-muted);
+    background: none;
+    border: 0;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.auth-tabs button {
+    flex: 1;
+    padding: 10px;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.auth-tabs button.active {
+    color: #111;
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.auth-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-modal label {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.auth-modal input {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 12px 14px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.auth-message {
+    min-height: 1.5em;
+    margin: 4px 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.auth-message.error {
+    color: #e57373;
+}
+
+.auth-message.success {
+    color: #8bc98b;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 12px;
+    color: #111;
+    background: var(--gold);
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-submit:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+.auth-modal #authSignedIn p {
+    margin-bottom: 4px;
+    color: var(--text-muted);
+}
+
+.auth-modal #authUserEmail {
+    display: block;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+}
+
+.auth-modal [hidden],
+.booking-auth-notice[hidden] {
+    display: none !important;
+}
+
+@keyframes modalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* TARİH TAKVİM TASARIMI */
+
+.appointment input[type="date"] {
+    color-scheme: dark;
+    color: #ffffff;
+    accent-color: #c9a45c;
+    cursor: pointer;
+}
+
+/* Takvim ikonu */
+.appointment input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(75%) sepia(40%) saturate(600%)
+            hue-rotate(5deg) brightness(95%);
+    cursor: pointer;
+    opacity: 1;
+}
+
+/* Tarih alanına tıklama */
+.appointment input[type="date"]:hover {
+    border-color: #c9a45c;
+}
+
+/* Takvim seçimi odaklandığında */
+.appointment input[type="date"]:focus {
+    outline: none;
+    border-color: #c9a45c;
+    box-shadow: 0 0 8px rgba(201, 164, 92, 0.25);
+}
+
+/* HAYRİ BERBER - ÖZEL TAKVİM TASARIMI */
+
+.flatpickr-calendar {
+    background: #1c1c1c !important;
+    border: 1px solid #c9a45c !important;
+    border-radius: 14px !important;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6) !important;
+    padding: 10px !important;
+    font-family: 'Cormorant Garamond', serif !important;
+}
+
+.flatpickr-calendar:before,
+.flatpickr-calendar:after {
+    display: none !important;
+}
+
+.flatpickr-months {
+    background: #1c1c1c !important;
+    padding: 8px 0 !important;
+}
+
+.flatpickr-current-month {
+    color: #c9a45c !important;
+    font-size: 20px !important;
+}
+
+.flatpickr-current-month input.cur-year {
+    color: #c9a45c !important;
+}
+
+.flatpickr-monthDropdown-months {
+    background: #1c1c1c !important;
+    color: #c9a45c !important;
+}
+
+.flatpickr-weekdays {
+    background: #1c1c1c !important;
+}
+
+span.flatpickr-weekday {
+    color: #c9a45c !important;
+    font-weight: bold !important;
+}
+
+.flatpickr-day {
+    color: #eee !important;
+    border-radius: 8px !important;
+}
+
+.flatpickr-day:hover {
+    background: #3a3327 !important;
+    border-color: #c9a45c !important;
+}
+
+.flatpickr-day.selected {
+    background: #c9a45c !important;
+    border-color: #c9a45c !important;
+    color: #111 !important;
+    font-weight: bold !important;
+}
+
+.flatpickr-day.today {
+    border-color: #c9a45c !important;
+}
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+    color: #666 !important;
+}
+
+.flatpickr-day.flatpickr-disabled {
+    color: #494949 !important;
+}
+
+.flatpickr-prev-month svg,
+.flatpickr-next-month svg {
+    fill: #c9a45c !important;
+}
+
+.flatpickr-prev-month:hover svg,
+.flatpickr-next-month:hover svg {
+    fill: #fff !important;
+}
+
+.flatpickr-time {
+    border-top: 1px solid #444 !important;
+}
+
+.flatpickr-time input,
+.flatpickr-time .flatpickr-am-pm {
+    color: #c9a45c !important;
+}
+
+/* SITE TOAST BİLDİRİMLERİ */
+.site-toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100vw - 40px);
+    background: rgba(23, 23, 26, .96);
+    border: 1px solid var(--gold);
+    color: var(--text);
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .3px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .5);
+    backdrop-filter: blur(10px);
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+
+.site-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.site-toast i {
+    font-size: 16px;
+    color: var(--gold);
+}
+
+.site-toast.error {
+    border-color: #e57373;
+}
+
+.site-toast.error i {
+    color: #e57373;
+}
+
+/* SAAT SEÇİM ALANI */
+
+.time-selection {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.time-selection h3 {
+    color: #c9a45c;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.time-selection h3 i {
+    margin-right: 8px;
+}
+
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+.time-slots button {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 5px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+@media (max-width: 480px) {
+    .time-slots {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .auth-modal {
+        padding: 28px 22px;
+    }
+}
+/* TARİH PLACEHOLDER */
+
+.date-placeholder {
+    color: #aaa !important;
+    cursor: pointer;
+}
+
+.date-placeholder::placeholder {
+    color: #aaa;
+    opacity: 1;
+}
+
+/* Saat seçme penceresi */
+.time-modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 9999;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+/* Modal genişliği */
+.time-modal {
+    width: 550px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 25px;
+    border-radius: 15px;
+    background: #191719;
+}
+
+/* Saatlerin yerleşimi */
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.time-slots button {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+    .time-slots {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+/* Modal başlık ve açıklama fontları */
+.time-modal h3,
+.time-modal p {
+    font-family: 'Cormorant Garamond', serif !important;
+}
+
+/* Yazı boyutları */
+.time-modal h3 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.time-modal p {
+    font-size: 16px;
+    font-weight: 400;
+}
+.time-slot {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.time-slot.selected {
+    background: #c49a5a;
+    color: #fff;
+    border: 1px solid #c49a5a;
+}
+.time-slot:disabled,
+.time-slot.occupied {
+    background: #555 !important;
+    color: #aaa !important;
+    border-color: #555 !important;
+    cursor: not-allowed;
+    opacity: 0.65;
+}

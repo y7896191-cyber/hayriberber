@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hayri Berber | Yönetici Paneli</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="apple-touch-icon" href="images/favicon.svg">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="c4dd4795-8b71-4bc2-aae2-6f83c0cb222b"></script>
+    
+    <style>
+        /* ============================================
+           YÖNETİCİ PANELİ STİLLERİ
+           ============================================ */
+
+        body { background: #111; color: #eee; min-height: 100vh; }
+
+        .admin-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        .admin-header {
+            text-align: center;
+            padding: 2rem 0 1.5rem;
+            border-bottom: 1px solid #333;
+            margin-bottom: 2rem;
+        }
+
+        .admin-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+            margin: 0;
+        }
+
+        .admin-header h1 span { color: #c9a227; }
+
+        .admin-header p {
+            color: #999;
+            margin: .5rem 0 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: .8rem;
+        }
+
+        /* ---- GİRİŞ EKRANI ---- */
+        .admin-login {
+            max-width: 380px;
+            margin: 3rem auto;
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .admin-login-icon {
+            width: 70px; height: 70px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background: #c9a227;
+            color: #111;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .admin-login h2 { font-family: 'Cormorant Garamond', serif; margin: 0 0 .25rem; }
+        .admin-login p { color: #999; font-size: .85rem; margin: 0 0 1.5rem; }
+
+        .admin-input-group { text-align: left; margin-bottom: 1rem; }
+
+        .admin-input-group label {
+            display: block;
+            font-size: .75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #bbb;
+            margin-bottom: .35rem;
+        }
+
+        .admin-input-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: .75rem .9rem;
+            background: #111;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #eee;
+            font-size: .95rem;
+        }
+
+        .admin-input-group input:focus {
+            outline: none;
+            border-color: #c9a227;
+        }
+
+        .admin-login-button {
+            width: 100%;
+            padding: .8rem;
+            margin-top: .5rem;
+            background: #c9a227;
+            border: none;
+            border-radius: 6px;
+            color: #111;
+            font-weight: 700;
+            font-size: .95rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .admin-login-button:hover { background: #e0b52f; }
+        .admin-login-button:disabled { opacity: .6; cursor: wait; }
+
+        /* ---- PANEL ---- */
+        .panel { display: none; }
+
+        .panel-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .stat-card .stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #c9a227;
+        }
+
+        .stat-card .stat-label {
+            font-size: .75rem;
+            color: #999;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: .25rem;
+        }
+
+        .panel-table-wrap {
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .panel-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .panel-table th {
+            text-align: left;
+            padding: .9rem 1rem;
+            font-size: .7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #999;
+            border-bottom: 1px solid #333;
+            white-space: nowrap;
+        }
+
+        .panel-table td {
+            padding: .85rem 1rem;
+            font-size: .9rem;
+            border-bottom: 1px solid #262626;
+            white-space: nowrap;
+        }
+
+        .panel-table tr:last-child td { border-bottom: none; }
+        .panel-table tr:hover td { background: #222; }
+
+        .badge {
+            display: inline-block;
+            padding: .25rem .6rem;
+            border-radius: 20px;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .badge-beklemede { background: #5d4d16; color: #ffd54f; }
+        .badge-onaylandi { background: #1c4029; color: #7bd88f; }
+        .badge-iptal { background: #4a1f1f; color: #ef9a9a; }
+
+        .btn-icon {
+            background: none;
+            border: 1px solid #444;
+            color: #ccc;
+            border-radius: 6px;
+            padding: .35rem .55rem;
+            cursor: pointer;
+            margin-right: .3rem;
+            font-size: .8rem;
+            transition: all .15s;
+        }
+
+        .btn-icon:hover { border-color: #c9a227; color: #c9a227; }
+        .btn-icon.danger:hover { border-color: #ef5350; color: #ef5350; }
+        .btn-icon.active { border-color: #7bd88f; color: #7bd88f; }
+
+        .btn-logout {
+            background: none;
+            border: 1px solid #555;
+            color: #ccc;
+            padding: .5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: .85rem;
+        }
+
+        .btn-logout:hover { border-color: #ef5350; color: #ef5350; }
+
+        .refresh-btn {
+            background: #c9a227;
+            border: none;
+            color: #111;
+            font-weight: 700;
+            padding: .5rem 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: .85rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #888;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2a2a2a;
+            border: 1px solid #c9a227;
+            color: #eee;
+            padding: .8rem 1.4rem;
+            border-radius: 8px;
+            font-size: .9rem;
+            display: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+
+        <header class="admin-header">
+            <h1>HAYRİ <span>BERBER</span></h1>
+            <p>Yönetici Paneli</p>
+        </header>
+
+        <!-- ================= GİRİŞ EKRANI ================= -->
+        <main class="admin-content" id="loginSection">
+            <div class="admin-login">
+                <div class="admin-login-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <h2>Yönetici Girişi</h2>
+                <p>Devam etmek için giriş yapınız.</p>
+
+                <form id="adminLoginForm">
+                    <div class="admin-input-group">
+                        <label for="adminUsername">Kullanıcı Adı</label>
+                        <input
+                            type="text"
+                            id="adminUsername"
+                            placeholder="Kullanıcı adınız"
+                            required
+                        >
+                    </div>
+
+                    <div class="admin-input-group">
+                        <label for="adminPassword">Şifre</label>
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            placeholder="Şifreniz"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="admin-login-button" id="loginBtn">
+                        Giriş Yap
+                    </button>
+
+                    <p id="loginError" style="display:none; color:#e57373; margin-top:1rem;">
+                        Giriş bilgileri hatalı.
+                    </p>
+                </form>
+            </div>
+        </main>
+
+        <!-- ================= PANEL ================= -->
+        <section class="panel" id="panelSection">
+            <div class="panel-topbar">
+                <h2 style="font-family:'Cormorant Garamond',serif; margin:0;">
+                    Randevu Yönetimi
+                </h2>
+                <div>
+                    <button class="refresh-btn" id="refreshBtn">
+                        <i class="fa-solid fa-rotate"></i> Yenile
+                    </button>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fa-solid fa-right-from-bracket"></i> Çıkış
+                    </button>
+                </div>
+            </div>
+
+            <!-- İstatistikler -->
+            <div class="panel-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">Toplam Randevu</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statPending">0</div>
+                    <div class="stat-label">Beklemede</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statApproved">0</div>
+                    <div class="stat-label">Onaylandı</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statToday">0</div>
+                    <div class="stat-label">Bugünkü Randevu</div>
+                </div>
+            </div>
+
+            <!-- Randevu Tablosu -->
+            <div class="panel-table-wrap">
+                <table class="panel-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Müşteri</th>
+                            <th>Telefon</th>
+                            <th>Hizmet</th>
+                            <th>Ücret</th>
+                            <th>Tarih</th>
+                            <th>Saat</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsBody"></tbody>
+                </table>
+                <div class="empty-state" id="emptyState" style="display:none;">
+                    <i class="fa-solid fa-calendar-xmark" style="font-size:2rem;"></i>
+                    <p>Henüz randevu yok.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let token = sessionStorage.getItem("adminToken") || "";
+        let appointments = [];
+
+        const loginSection = document.getElementById("loginSection");
+        const panelSection = document.getElementById("panelSection");
+        const body = document.getElementById("appointmentsBody");
+        const emptyState = document.getElementById("emptyState");
+        const toast = document.getElementById("toast");
+
+        // ---------- Yardımcılar ----------
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.display = "block";
+            setTimeout(() => toast.style.display = "none", 2500);
+        }
+
+        function badge(status) {
+            const map = {
+                "Beklemede": "badge-beklemede",
+                "Onaylandı": "badge-onaylandi",
+                "İptal": "badge-iptal"
+            };
+            return `<span class="badge ${map[status] || ""}">${status}</span>`;
+        }
+
+        function showPanel(show) {
+            loginSection.style.display = show ? "none" : "block";
+            panelSection.style.display = show ? "block" : "none";
+        }
+
+        // ---------- API ----------
+        async function api(url, options = {}) {
+            const res = await fetch(url, {
+                ...options,
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token,
+                    ...(options.headers || {})
+                }
+            });
+
+            if (res.status === 401 && url !== "/api/admin/login") {
+                // Oturum süresi doldu
+                sessionStorage.removeItem("adminToken");
+                token = "";
+                showPanel(false);
+                throw new Error("Oturum süresi doldu");
+            }
+
+            return res.json();
+        }
+
+        // ---------- Giriş ----------
+        document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const btn = document.getElementById("loginBtn");
+            const err = document.getElementById("loginError");
+            btn.disabled = true;
+            err.style.display = "none";
+
+            try {
+                const data = await api("/api/admin/login", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        username: document.getElementById("adminUsername").value,
+                        password: document.getElementById("adminPassword").value
+                    })
+                });
+
+                if (data.success) {
+                    token = data.token;
+                    sessionStorage.setItem("adminToken", token);
+                    showPanel(true);
+                    loadAppointments();
+                } else {
+                    err.textContent = data.error || "Giriş bilgileri hatalı.";
+                    err.style.display = "block";
+                }
+            } catch {
+                err.textContent = "Sunucuya bağlanılamıyor. Server çalışıyor mu?";
+                err.style.display = "block";
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // ---------- Randevuları yükle ----------
+        async function loadAppointments() {
+            try {
+                const data = await api("/api/admin/appointments");
+                appointments = data;
+                render();
+            } catch (e) {
+                if (e.message !== "Oturum süresi doldu") showToast("Randevular yüklenemedi.");
+            }
+        }
+
+        // ---------- Tablo çiz ----------
+        function render() {
+            body.innerHTML = "";
+            emptyState.style.display = appointments.length ? "none" : "block";
+
+            const today = new Date().toISOString().slice(0, 10);
+
+            const counts = { total: appointments.length, pending: 0, approved: 0, today: 0 };
+            appointments.forEach(a => {
+                if (a.Status === "Beklemede") counts.pending++;
+                if (a.Status === "Onaylandı") counts.approved++;
+                if (String(a.AppointmentDate).slice(0, 10) === today) counts.today++;
+            });
+
+            document.getElementById("statTotal").textContent = counts.total;
+            document.getElementById("statPending").textContent = counts.pending;
+            document.getElementById("statApproved").textContent = counts.approved;
+            document.getElementById("statToday").textContent = counts.today;
+
+            appointments.forEach(a => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${a.Id}</td>
+                    <td><strong>${a.FullName}</strong></td>
+                    <td>${a.Phone}</td>
+                    <td>${a.ServiceName}</td>
+                    <td>${Number(a.Price).toLocaleString("tr-TR")} ₺</td>
+                    <td>${String(a.AppointmentDate).slice(0, 10)}</td>
+                    <td>${a.AppointmentTime}</td>
+                    <td>${badge(a.Status)}</td>
+                    <td>
+                        <button class="btn-icon ${a.Status === "Onaylandı" ? "active" : ""}"
+                                title="Onayla" onclick="setStatus(${a.Id}, 'Onaylandı')">
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button class="btn-icon"
+                                title="WhatsApp ile mesaj gönder"
+                                onclick="openWhatsApp('${a.Phone}', '${String(a.FullName).replace(/'/g, "")}', '${String(a.AppointmentDate).slice(0, 10)}', '${a.AppointmentTime}', '${String(a.ServiceName).replace(/'/g, "")}')">
+                            <i class="fa-brands fa-whatsapp" style="color:#7bd88f;"></i>
+                        </button>
+                        <button class="btn-icon danger ${a.Status === "İptal" ? "active" : ""}"
+                                title="İptal Et" onclick="setStatus(${a.Id}, 'İptal')">
+                            <i class="fa-solid fa-ban"></i>
+                        </button>
+                        <button class="btn-icon danger"
+                                title="Sil" onclick="deleteAppointment(${a.Id})">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                body.appendChild(tr);
+            });
+        }
+
+        // ---------- Durum değiştir ----------
+        async function setStatus(id, status) {
+            try {
+                const data = await api(`/api/admin/appointments/${id}/status`, {
+                    method: "PUT",
+                    body: JSON.stringify({ status })
+                });
+
+                if (data.success) {
+                    showToast(status === "İptal" ? "Randevu iptal edildi." : "Randevu onaylandı.");
+                    loadAppointments();
+                } else {
+                    showToast(data.error || "İşlem başarısız.");
+                }
+            } catch (e) {
+                if (e.message !== "Oturum süresi doldu") showToast("İşlem başarısız.");
+            }
+        }
+
+        // ---------- Sil ----------
+        async function deleteAppointment(id) {
+            if (!confirm("Bu randevuyu kalıcı olarak silmek istediğinize emin misiniz?")) return;
+
+            try {
+                const data = await api(`/api/admin/appointments/${id}`, { method: "DELETE" });
+
+                if (data.success) {
+                    showToast("Randevu silindi.");
+                    loadAppointments();
+                } else {
+                    showToast(data.error || "Silme başarısız.");
+                }
+            } catch (e) {
+                if (e.message !== "Oturum süresi doldu") showToast("Silme başarısız.");
+            }
+        }
+
+        // ---------- WhatsApp ----------
+        async function openWhatsApp(phone, name, date, time, service) {
+            const digits = (phone.match(/\d/g) || []).join("");
+            // 05551234567 / 5551234567 → 905551234567 (WhatsApp uluslararası format)
+            let intl = digits;
+            if (digits.startsWith("0") && digits.length === 11) intl = "9" + digits;
+            else if (digits.length === 10) intl = "90" + digits;
+            else if (digits.startsWith("90") && digits.length === 12) intl = digits;
+
+            const msg =
+                `Merhaba ${name}, Hayri Berber'den hatırlatma:\n` +
+                `${date} ${time} tarihli ${service} randevunuz onaylandı.\n` +
+                `Bizi tercih ettiğiniz için teşekkür ederiz.`;
+
+            // web.whatsapp.com — api.whatsapp.com ara sayfasına gitmez, WhatsApp Web oturumunda direkt sohbet açar
+            const url = `https://web.whatsapp.com/send?phone=${intl}&text=${encodeURIComponent(msg)}`;
+
+            // Mesajı panoya kopyala — WhatsApp Web metni taşımazsa Ctrl+V ile yapıştırılır
+            try { await navigator.clipboard.writeText(msg); } catch {}
+
+            console.log("WhatsApp linki:", url);
+
+            // Yeni sekme açma — popup engelleyiciye takılmaması için
+            const win = window.open(url, "_blank");
+            if (!win) {
+                // Tarayıcı engellediyse kullanıcıya bildir ve mevcut sekmede aç
+                showToast("Tarayıcı yeni sekmeyi engelledi. WhatsApp linki konsola yazıldı.");
+                window.location.href = url;
+            } else {
+                showToast("Mesaj panoya kopyalandı. Kutuya gelmezse Ctrl+V yapıştırıp gönderin.");
+            }
+        }
+
+        // ---------- Yenile & Çıkış ----------
+        document.getElementById("refreshBtn").addEventListener("click", loadAppointments);
+
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+            try { await api("/api/admin/logout", { method: "POST" }); } catch {}
+            sessionStorage.removeItem("adminToken");
+            token = "";
+            showPanel(false);
+        });
+
+        // ---------- Sayfa açılışında oturum kontrolü ----------
+        if (token) {
+            showPanel(true);
+            loadAppointments();
+        } else {
+            showPanel(false);
+        }
+    </script>
+
+</body>
+</html>
