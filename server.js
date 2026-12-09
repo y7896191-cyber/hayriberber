@@ -12,9 +12,10 @@ app.set("trust proxy", 1);
 app.use(express.json());
 
 if (!process.env.VERCEL) {
-    app.use(express.static(__dirname));
+    const publicDirectory = path.join(__dirname, "public");
+    app.use(express.static(publicDirectory));
     app.get("/admin", (req, res) => {
-        res.sendFile(path.join(__dirname, "admin.html"));
+        res.sendFile(path.join(publicDirectory, "admin.html"));
     });
 }
 
