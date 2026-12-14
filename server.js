@@ -11,13 +11,11 @@ const app = express();
 app.set("trust proxy", 1);
 app.use(express.json());
 
-if (!process.env.VERCEL) {
-    const publicDirectory = path.join(__dirname, "public");
-    app.use(express.static(publicDirectory));
-    app.get("/admin", (req, res) => {
-        res.sendFile(path.join(publicDirectory, "admin.html"));
-    });
-}
+const publicDirectory = path.join(__dirname, "public");
+app.use(express.static(publicDirectory));
+app.get("/admin", (req, res) => {
+    res.sendFile(path.join(publicDirectory, "admin.html"));
+});
 
 const appointmentLimiter = rateLimit({
     windowMs: 60 * 1000,
